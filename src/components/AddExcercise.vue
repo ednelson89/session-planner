@@ -36,7 +36,7 @@
     <!-- End Excercise Form -->
 </template>
 <script setup>
-import { ref } from 'vue';
+import { ref, watch } from 'vue';
 import { useGeneralStore } from '@/stores/general';
 import { useDisplay } from 'vuetify'
 
@@ -50,6 +50,19 @@ const totalTime = ref(15)
 const roomNum = ref()
 
 const store = useGeneralStore()
+
+watch(
+    () => store.focusedItem,
+    (nItem, oItem) => {
+        if (nItem != oItem) {
+            eName.value = nItem.eName
+            eDur.value = nItem.eDur
+            eReps.value = nItem.eReps
+            totalTime.value = nItem.totalTime
+            roomNum.value = ''
+        }
+    }
+)
 
 function addToList() {
     let temp = {

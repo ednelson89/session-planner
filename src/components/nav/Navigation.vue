@@ -16,12 +16,17 @@
             </template>
             <v-list>
                 <v-list-item>
-                        <SaveLoad></SaveLoad>
+                    <v-btn href="https://session-clocks.chimeracrosstraining.com/">Session Clocks</v-btn>
+                </v-list-item>
+                <v-list-item>
+                    <SaveLoad></SaveLoad>
                 </v-list-item>
             </v-list>
         </v-menu>
 
         <template v-if="$vuetify.display.mdAndUp">
+            <v-btn href="https://session-clocks.chimeracrosstraining.com/">Session Clocks</v-btn>
+
             <SaveLoad></SaveLoad>
         </template>
     </v-app-bar>

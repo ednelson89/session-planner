@@ -6,12 +6,11 @@
             <VueDraggableNext
                 :list="roomNumber == 1 ? store.room1List : roomNumber == 2 ? store.room2List : store.room3List"
                 group="excercises" item-key="id">
-                <div v-for="(item, index) in roomNumber == 1 ? store.room1List : roomNumber == 2 ? store.room2List : store.room3List"
-                    :key="item.id" class="drag-item">
+                <div v-for="(item, index) in roomNumber == 1 ? store.room1List : roomNumber == 2 ? store.room2List : store.room3List" :key="item.id" class="drag-item" @click="setFocused(item)">
                     {{ index + 1 }}. {{ item.eName }} | x{{ item.eReps }} | {{ item.eDur }} seconds |
-                    <button @click="deleteItem(index)">
+                    <v-btn icon @click="deleteItem(index)">
                         <v-icon>mdi-delete</v-icon>
-                    </button>
+                    </v-btn>
                 </div>
             </VueDraggableNext>
         </div>
@@ -30,6 +29,10 @@ const props = defineProps({
 })
 
 const store = useGeneralStore()
+
+function setFocused(item) {
+    store.focusedItem = item
+}
 
 const deleteItem = (itemInd) => {
     if (props.roomNumber == 1) {
