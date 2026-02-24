@@ -10,9 +10,14 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "@fontsource/roboto": "^5.2.9",
+    "@mdi/js": "^7.4.47",
+    "file-saver": "^2.0.5",
     "pinia": "^3.0.4",
     "vue": "^3.5.27",
-    "vue-router": "^5.0.1"
+    "vue-draggable-next": "^2.3.0",
+    "vue-router": "^5.0.1",
+    "vuetify": "^3.11.8"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.3",

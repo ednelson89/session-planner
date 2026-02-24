@@ -1,0 +1,81 @@
+<template>
+    <!-- Begin Excercise Form -->
+    <v-row>
+        <h2>1. Add an Excercise</h2>
+    </v-row>
+    <v-row justify="center">
+        <v-col :cols="mobile ? '12' : '4'">
+            <label for="excerciseNameInput">Excercise Name:</label>
+            <input type="text" id="excerciseNameInput" v-model="eName">
+        </v-col>
+        <v-col :cols="mobile ? '12' : '4'">
+            <label for="excerciseNameInput"># of Reps:</label>
+            <input type="text" id="excerciseRepsInput" v-model="eReps">
+        </v-col>
+        <v-col :cols="mobile ? '12' : '4'">
+            <label for="excerciseDurInput">Excercise Duration (in seconds):</label>
+            <input type="number" id="excerciseDurInput" v-model="eDur">
+        </v-col>
+        <v-col :cols="mobile ? '12' : '4'">
+            <label for="roomNumInput">Room Number:</label>
+            <select id="roomNumInput" v-model="roomNum">
+                <option value="" disabled>Select a Room</option>
+                <option :value="1">Room 1</option>
+                <option :value="2">Room 2</option>
+                <option :value="3">Room 3</option>
+            </select>
+        </v-col>
+        <v-col :cols="mobile ? '12' : '4'">
+            <label for="blockLengthInput">Total Length of Block (in minutes, default 15 mins):</label>
+            <input type="number" id="blockLengthInput" text="15" v-model="totalTime">
+        </v-col>
+    </v-row>
+    <v-row>
+        <v-btn @click="addToList()">Add</v-btn>
+    </v-row>
+    <!-- End Excercise Form -->
+</template>
+<script setup>
+import { ref } from 'vue';
+import { useGeneralStore } from '@/stores/general';
+import { useDisplay } from 'vuetify'
+
+const { mobile } = useDisplay()
+
+const eName = ref('')
+const eDur = ref('')
+const eReps = ref('')
+const totalTime = ref(15)
+
+const roomNum = ref()
+
+const store = useGeneralStore()
+
+function addToList() {
+    let temp = {
+        eName: eName.value,
+        eDur: eDur.value,
+        eReps: eReps.value,
+        totalTime: totalTime.value
+    }
+
+    if (roomNum.value == 1) {
+        store.room1List.push(temp)
+    } else if (roomNum.value == 2) {
+        store.room2List.push(temp)
+    } else if (roomNum.value == 3) {
+        store.room3List.push(temp)
+    }
+
+    eName.value = ''
+    eDur.value = ''
+    eReps.value = ''
+    totalTime.value = 15
+}
+</script>
+
+<style scoped>
+label {
+    display: block;
+}
+</style>

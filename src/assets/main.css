@@ -1,0 +1,18 @@
+h1 {
+    font: black 22px;
+    font-weight: bolder;
+}
+
+p { 
+    font: black 18px;
+}
+
+input, select {
+    border: solid 2px #000;
+    border-radius: 4px;
+    color: #000;
+}
+
+i {
+    color: black
+}
