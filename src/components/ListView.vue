@@ -31,6 +31,7 @@ const props = defineProps({
 const store = useGeneralStore()
 
 function setFocused(item) {
+    item.roomNum = props.roomNumber
     store.focusedItem = item
 }
 

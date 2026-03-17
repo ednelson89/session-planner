@@ -59,7 +59,7 @@ watch(
             eDur.value = nItem.eDur
             eReps.value = nItem.eReps
             totalTime.value = nItem.totalTime
-            roomNum.value = ''
+            roomNum.value = nItem.roomNum
         }
     }
 )
