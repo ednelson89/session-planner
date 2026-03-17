@@ -75,10 +75,12 @@ const roomTotalTime = computed(() => {
 <style scoped>
 .drag-container {
     min-height: 400px;
+    max-height: 400px;
     padding: 20px;
     border: solid 1px #d8d7d7c7;
     border-radius: 5px;
     background-color: #4a48488d;
+    overflow-y: scroll;
 }
 
 .drag-item {
