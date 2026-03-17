@@ -31,7 +31,12 @@
         </v-col>
     </v-row>
     <v-row>
-        <v-btn @click="addToList()">Add</v-btn>
+        <v-col :cols="mobile ? 8 : 2">
+            <v-btn @click="addToList()">Add</v-btn>
+        </v-col>
+        <v-col :cols="mobile ? 8 : 2">
+            <v-btn @click="clearForm()">Clear</v-btn>
+        </v-col>
     </v-row>
     <!-- End Excercise Form -->
 </template>
@@ -63,6 +68,14 @@ watch(
         }
     }
 )
+
+function clearForm() {
+    eName.value = ''
+    eDur.value = ''
+    eReps.value = ''
+    totalTime.value = ''
+    roomNum.value = ''
+}
 
 function addToList() {
     let temp = {
