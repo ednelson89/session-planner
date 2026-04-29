@@ -6,15 +6,15 @@
     <v-row justify="center">
         <v-col :cols="mobile ? '12' : '4'">
             <label for="excerciseNameInput">Excercise Name:</label>
-            <input type="text" id="excerciseNameInput" v-model="eName">
+            <input type="text" id="excerciseNameInput" v-model="eName" @input="updateFocusedItem('1')">
         </v-col>
         <v-col :cols="mobile ? '12' : '4'">
             <label for="excerciseNameInput"># of Reps:</label>
-            <input type="text" id="excerciseRepsInput" v-model="eReps">
+            <input type="text" id="excerciseRepsInput" v-model="eReps" @input="updateFocusedItem('2')">
         </v-col>
         <v-col :cols="mobile ? '12' : '4'">
             <label for="excerciseDurInput">Excercise Duration (in seconds):</label>
-            <input type="number" id="excerciseDurInput" v-model="eDur">
+            <input type="number" id="excerciseDurInput" v-model="eDur" @input="updateFocusedItem('3')">
         </v-col>
         <v-col :cols="mobile ? '12' : '4'">
             <label for="roomNumInput">Room Number:</label>
@@ -56,6 +56,18 @@ const roomNum = ref()
 
 const store = useGeneralStore()
 
+function updateFocusedItem(oper) {
+    if (store.focusedItem) {
+        if (oper == 1) {
+            store.focusedItem.eName = eName.value
+        } else if (oper == 2) {
+            store.focusedItem.eReps = eReps.value
+        } else if (oper == 3) {
+            store.focusedItem.eDur = eDur.value
+        }
+    }
+}
+
 watch(
     () => store.focusedItem,
     (nItem, oItem) => {
@@ -75,6 +87,8 @@ function clearForm() {
     eReps.value = ''
     totalTime.value = ''
     roomNum.value = ''
+
+    store.focusedItem = {}
 }
 
 function addToList() {
@@ -97,6 +111,8 @@ function addToList() {
     eDur.value = ''
     eReps.value = ''
     totalTime.value = 15
+
+    store.focusedItem = {}
 }
 </script>
 
